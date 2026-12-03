@@ -1,0 +1,46 @@
+name: self-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+
+  clean-example:
+    name: The action passes the clean example
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          ledger: examples/clean/ledger.md
+          reports: examples/clean/report.md
+
+  broken-example:
+    name: The action fails the broken example with six errors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        uses: ./
+        continue-on-error: true
+        with:
+          ledger: examples/broken/ledger.md
+          reports: examples/broken/report.md
+      - name: Expect exactly six errors
+        if: steps.check.outcome != 'failure' || steps.check.outputs.errors != '6'
+        run: exit 1

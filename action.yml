@@ -1,0 +1,34 @@
+name: Claims Ledger Check
+description: Checks that every claim a report cites has a ledger entry, a source and a status that permits the wording.
+author: Philipp Gandolfi
+branding:
+  icon: check-square
+  color: green
+inputs:
+  ledger:
+    description: Path to the claims ledger (Markdown table with ID, claim, source class, strength, evidence and prohibited wording)
+    required: true
+  reports:
+    description: Report files or glob patterns, separated by spaces
+    required: true
+  fail-on:
+    description: "Fail the step on: error (default), warning or never"
+    required: false
+    default: error
+outputs:
+  errors:
+    description: Number of errors
+    value: ${{ steps.check.outputs.errors }}
+  warnings:
+    description: Number of warnings
+    value: ${{ steps.check.outputs.warnings }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        LEDGER: ${{ inputs.ledger }}
+        REPORTS: ${{ inputs.reports }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: python3 "$GITHUB_ACTION_PATH/claims_ledger_check.py" --format github --ledger "$LEDGER" --fail-on "$FAIL_ON" --reports $REPORTS
