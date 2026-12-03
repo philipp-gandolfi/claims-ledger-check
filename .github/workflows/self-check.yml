@@ -44,3 +44,17 @@ jobs:
       - name: Expect exactly six errors
         if: steps.check.outcome != 'failure' || steps.check.outputs.errors != '6'
         run: exit 1
+
+  published-release:
+    name: The published release v1.0.0 passes the clean example
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        uses: philipp-gandolfi/claims-ledger-check@v1.0.0
+        with:
+          ledger: examples/clean/ledger.md
+          reports: examples/clean/report.md
+      - name: Expect no errors
+        if: steps.check.outputs.errors != '0'
+        run: exit 1
