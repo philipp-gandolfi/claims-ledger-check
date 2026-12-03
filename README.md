@@ -10,13 +10,13 @@ Status: `alpha` · Apache 2.0 · Python standard library only
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: philipp-gandolfi/claims-ledger-check@v1
+- uses: philipp-gandolfi/claims-ledger-check@v1.0.0
   with:
     ledger: evidence/claims-ledger.md
     reports: "reports/*.md"
 ```
 
-Findings appear as annotations on the lines of the pull request and as a table in the job summary.
+Findings appear as annotations on the lines of the pull request and as a table in the job summary. The example pins the exact release, so a workflow keeps running the version it was tested with.
 
 | Input | Default | Meaning |
 |---|---|---|
@@ -86,7 +86,7 @@ Nine tests cover both examples, each rule and the command line. On every push, G
 
 ## Status: alpha
 
-Tested on the two examples and on the rules above. Interfaces may still change within v1. The check is formal by design and does not replace review.
+Tested on the two examples and on the rules above. Interfaces may still change before a 2.0 release. The check is formal by design and does not replace review.
 
 ## How this was built
 
