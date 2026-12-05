@@ -28,6 +28,10 @@ The outputs `errors` and `warnings` hold the counts.
 
 ## Try it locally in one minute
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/claims-ledger-check?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `python claims_ledger_check.py --ledger examples/broken/ledger.md --reports examples/broken/report.md`. A codespace runs on the free monthly hours of your own GitHub account.
+
 ```sh
 git clone https://github.com/philipp-gandolfi/claims-ledger-check
 cd claims-ledger-check
