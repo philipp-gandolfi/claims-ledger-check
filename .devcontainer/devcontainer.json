@@ -1,0 +1,16 @@
+{
+  "name": "Claims Ledger Check",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}
